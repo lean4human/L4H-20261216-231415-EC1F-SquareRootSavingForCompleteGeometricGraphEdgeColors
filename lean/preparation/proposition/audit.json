@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零阶和一阶可以使用空调色板，二阶使用一个颜色。",
+      "clause": "upper",
+      "conclusion": "对任意绘图用平面树的编号着色，较少的颜色可嵌入统一调色板。",
+      "definitions": "enough75 使用有限颜色函数和开线段相交的异色要求。",
+      "dependencies": "Bose 等人的推论十五逐图给划分，向下取整给出统一整数上限。",
+      "hypotheses": "点标号单射且任意三个不同标号的定向行列式非零。",
+      "nonvacuity": "抛物线上的点给出每个阶数的具体非空量化域。",
+      "quantifiers": "每个自然数阶数选择一个颜色上限，之后才对全部绘图量化。",
+      "scope_and_credit": "固定条目把这个平方根上界归于 Bose、Hurtado、Rivera-Campo 和 Wood。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二至十二阶的星形划分已有至少一种颜色的节省。",
+      "clause": "value",
+      "conclusion": "允许的调色板大小至多是实上界的向下取整，比较方向与原文一致。",
+      "definitions": "对点数除以十二后取实平方根，再从点数中减去这个量。",
+      "dependencies": "引理十四把交叉族大小转成颜色节省，推论十五用交叉族定理给下界。",
+      "hypotheses": "点数非负，平方根参数因而非负，树数和颜色数均为整数。",
+      "nonvacuity": "二阶需一色且实上界大于一，十二阶星形十一色等于上界。",
+      "quantifiers": "统一上限在每个自然数阶数转入实数后满足同一个数值形状。",
+      "scope_and_credit": "正数比例节省是独立后续结果，此项保留源文中明确的平方根数值。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9a95ebb1a2cb3bbb3aed51454c380e9ee201c300cbcf15e2c12dab539a45b00",
+  "repository": "lean4human/L4H-20261216-231415-EC1F-SquareRootSavingForCompleteGeometricGraphEdgeColors",
+  "reviewer_operation": "site-review-eg3LjVwV80adllutZ1HzJflxYat40_JGuWtY-PgeSZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定条目第十六至十七行给出的量是所有一般位置绘图通用的调色板上界。两个子句分别检查统一调色板的量词、实数平方根中的除数和比较方向。Bose 等人的引理十四和推论十五给出平面树划分，按树编号着色。手稿和 Lean 的字节摘要、源文引句、目标片段和 Lean 编译均一致。",
+  "source_digest": "bf57c2a46cb6d7fcf0b04665014eefea2ca0294d6f3803b272bb4861f9caeba2",
+  "target_id": "proposition"
+}

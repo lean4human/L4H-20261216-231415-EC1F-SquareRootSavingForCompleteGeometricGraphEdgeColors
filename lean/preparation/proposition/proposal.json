@@ -1,0 +1,84 @@
+{
+  "clauses": [
+    {
+      "excerpt": "upper bound",
+      "id": "upper",
+      "lean_fragment": "enough75 n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n - \\sqrt{n/12}",
+      "id": "value",
+      "lean_fragment": "(k : ℝ) ≤ (n : ℝ) - Real.sqrt ((n : ℝ) / 12)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d5a7be9c3bb2d2bbc31a62380dabf0c0b0d01b98",
+  "reading": {
+    "en": {
+      "contribution": "Giving each vertex a distinct color and using the color of the lower-numbered endpoint gives an elementary palette. The bound saves at least the square root of one twelfth of the number of vertices.",
+      "credit": "Bose, Hurtado, Rivera-Campo and Wood prove the bound for partitions into plane trees. TOPP records the resulting coloring bound in the 2010 entry.",
+      "motivation": "This all-orders numerical estimate does not follow just by substituting an unspecified positive constant into the later proportional estimate.",
+      "statement": "For each $n$, there exists a sufficient palette of at most $n-\\sqrt{n/12}$ colors.",
+      "title": "A square root saving for coloring complete geometric graphs"
+    },
+    "zh": {
+      "contribution": "给每个顶点分配一种不同的颜色，每条边取编号较小端点的颜色，就得到初等上界。与此相比，至少能节省顶点数除以十二后所得数的平方根那么多种颜色。",
+      "credit": "Bose、Hurtado、Rivera-Campo 和 Wood 证明了平面树分解的上界。TOPP 在 2010 年的条目中记录了由此得到的着色上界。",
+      "motivation": "后来的比例上界只要给出某个正常数即可。仅凭常数存在，无法直接推出此处对每个点数都有效的数值界。",
+      "statement": "对每个 $n$，存在一个至多含 $n-\\sqrt{n/12}$ 种颜色的调色板，足以给所有这样的点集着色。",
+      "title": "完全几何图边着色的平方根改进"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-231415-EC1F-SquareRootSavingForCompleteGeometricGraphEdgeColors",
+  "review_scope": {
+    "boundary_cases": "The empty coloring suffices at orders zero and one. At two points the single edge takes one color. The real inequality on an integer gives the floor of the bound without rounding upward.",
+    "correspondence": {
+      "conclusion": "For each $n$, there exists a sufficient palette of at most $n-\\sqrt{n/12}$ colors.",
+      "correspondence": "For fixed n take the natural floor of the nonnegative real upper bound. Each drawing uses at most that many indices. Relabeling them into the common palette gives the existential size before the universal quantifier over drawings.",
+      "definitions": "Use increasing pairs to label the unordered edges. Every drawing is represented by labeling its points. With no three collinear, intersections of two different open segments are exactly the proper crossings.",
+      "hypotheses": "The points are distinct and no three are collinear. Join all pairs by straight segments. Two distinct edges cross if their open segments meet. A valid coloring assigns different colors to crossing edges. A palette suffices if every such point set admits a valid coloring from it.",
+      "reviewer": "site-review-eg3LjVwV80adllutZ1HzJflxYat40_JGuWtY-PgeSZk",
+      "scope": "For a given drawing use Corollary 15 and assign to each edge the index of its unique tree. Distinct edges of one plane tree have disjoint interiors. Their colors are therefore compatible. The comparison with the best known estimate refers to the source date only.",
+      "source_statement": "For each $n$, there exists a sufficient palette of at most $n-\\sqrt{n/12}$ colors."
+    },
+    "dependencies": "Real square root, a natural palette size, open segments and the determinant test for collinearity.",
+    "domains": "Natural numbers of points in the real plane. Each edge is a pair of distinct labels in increasing order.",
+    "nonvacuity": "All orders occur on the parabola. A four-point convex drawing needs two colors and the stated estimate permits three.",
+    "preparer": "site-publication-d5a7be9c3bb2d2bbc31a62380dabf0c0b0d01b98",
+    "reviewer": "site-review-eg3LjVwV80adllutZ1HzJflxYat40_JGuWtY-PgeSZk",
+    "source_sha256": "bf57c2a46cb6d7fcf0b04665014eefea2ca0294d6f3803b272bb4861f9caeba2",
+    "target_digest": "15d9edb123472ca808b6c87cfe0d8c9458cb11587a6c17c9691278fafd458012"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Prosenjit Bose",
+      "Ferran Hurtado",
+      "Eduardo Rivera-Campo",
+      "David R. Wood"
+    ],
+    "locator": "Problem 75, Partial and Related Results, square root saving",
+    "path": "README.md",
+    "prior_credit": "Bose, Hurtado, Rivera-Campo and Wood prove the bound for partitions into plane trees. TOPP records the resulting coloring bound in the 2010 entry.",
+    "revision": "d5a7be9c3bb2d2bbc31a62380dabf0c0b0d01b98",
+    "sha256": "bf57c2a46cb6d7fcf0b04665014eefea2ca0294d6f3803b272bb4861f9caeba2"
+  },
+  "source_digest": "bf57c2a46cb6d7fcf0b04665014eefea2ca0294d6f3803b272bb4861f9caeba2",
+  "sources": {
+    "README.md": {
+      "sha256": "bf57c2a46cb6d7fcf0b04665014eefea2ca0294d6f3803b272bb4861f9caeba2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Segment\nimport Mathlib.Analysis.Real.Sqrt\n\nabbrev Pt75 := ℝ × ℝ\nabbrev Edge75 (n : ℕ) := {ij : Fin n × Fin n // ij.1 < ij.2}\n\ndef turn75 (a b c : Pt75) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef general75 {n : ℕ} (p : Fin n → Pt75) : Prop :=\n  Function.Injective p ∧ ∀ i j k, i ≠ j → i ≠ k → j ≠ k → turn75 (p i) (p j) (p k) ≠ 0\n\ndef inside75 {n : ℕ} (p : Fin n → Pt75) (e : Edge75 n) : Set Pt75 :=\n  openSegment ℝ (p e.val.1) (p e.val.2)\n\ndef crosses75 {n : ℕ} (p : Fin n → Pt75) (e f : Edge75 n) : Prop :=\n  e ≠ f ∧ (inside75 p e ∩ inside75 p f).Nonempty\n\ndef enough75 (n k : ℕ) : Prop :=\n  ∀ p : Fin n → Pt75, general75 p →\n    ∃ c : Edge75 n → Fin k, ∀ e f, crosses75 p e f → c e ≠ c f\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ k : ℕ, enough75 n k ∧ (k : ℝ) ≤ (n : ℝ) - Real.sqrt ((n : ℝ) / 12)",
+    "state": "preparing",
+    "target_digest": "15d9edb123472ca808b6c87cfe0d8c9458cb11587a6c17c9691278fafd458012"
+  },
+  "target_id": "proposition"
+}
