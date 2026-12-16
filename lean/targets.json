@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-231415-EC1F-SquareRootSavingForCompleteGeometricGraphEdgeColors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "15d9edb123472ca808b6c87cfe0d8c9458cb11587a6c17c9691278fafd458012",
+      "source": {
+        "revision": "d5a7be9c3bb2d2bbc31a62380dabf0c0b0d01b98",
+        "path": "README.md",
+        "sha256": "bf57c2a46cb6d7fcf0b04665014eefea2ca0294d6f3803b272bb4861f9caeba2",
+        "authors": [
+          "Prosenjit Bose",
+          "Ferran Hurtado",
+          "Eduardo Rivera-Campo",
+          "David R. Wood"
+        ],
+        "locator": "Problem 75, Partial and Related Results, square root saving",
+        "prior_credit": "Bose, Hurtado, Rivera-Campo and Wood prove the bound for partitions into plane trees. TOPP records the resulting coloring bound in the 2010 entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $n$, there exists a sufficient palette of at most $n-\\sqrt{n/12}$ colors.",
+          "title": "A square root saving for coloring complete geometric graphs",
+          "value": "Giving each vertex a distinct color and using the color of the lower-numbered endpoint gives an elementary palette. The bound saves at least the square root of one twelfth of the number of vertices."
+        },
+        "zh": {
+          "statement": "对每个 $n$，存在一个至多含 $n-\\sqrt{n/12}$ 种颜色的调色板，足以给所有这样的点集着色。",
+          "title": "完全几何图边着色的平方根改进",
+          "value": "给每个顶点分配一种不同的颜色，每条边取编号较小端点的颜色，就得到初等上界。与此相比，至少能节省顶点数除以十二后所得数的平方根那么多种颜色。"
+        }
+      }
+    }
+  }
 }
